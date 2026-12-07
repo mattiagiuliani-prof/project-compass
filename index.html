@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Archivo:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
 <style>
   :root {
-    --ink: #04130d; --tenue: #5b6660; --bianco: #ffffff; --menta: #3dffb0; --magenta: #b81ee8; --lime: #c8ff2e;
+    --ink: #04130d; --tenue: #56635d; --bianco: #ffffff; --menta: #3dffb0; --magenta: #b81ee8; --lime: #c8ff2e;
     --qr: clamp(6.5rem, 8vw, 8.5rem); /* larghezza del QR, e del LOGIN che gli sta sopra */
     --gothic: "League Gothic", Impact, "Arial Narrow", sans-serif;
     --sans: Archivo, "Helvetica Neue", Arial, sans-serif;
@@ -57,8 +57,10 @@
   .info strong { color: var(--ink); font-weight: 500; }
 
   /* il footer: la riga di Claude apre la dichiarazione (riquadro lime condiviso con l'app, _script/dichiarazione.html) */
-  footer { padding: 1rem 1rem 1.6rem; text-align: center; font-size: .82rem; }
-  footer [data-dichiarazione] { color: var(--tenue); }
+  /* uguale al footer dell'app (.piede in _script/template_v4.html), senza la versione: richiesta di Mattia, 7 dic 2026 */
+  footer { border-top: 2px solid var(--ink); }
+  footer .dentro { max-width: 74rem; margin-inline: auto; padding: 1rem max(16px, env(safe-area-inset-right, 0px)) 2rem max(16px, env(safe-area-inset-left, 0px));
+    display: grid; justify-items: start; gap: .35rem; font: 400 .72rem var(--mono); color: var(--tenue); text-transform: uppercase; letter-spacing: .05em; }
 
   /* "Cosa è Project Compass?" sul computer esce da COMPASS verso sinistra, sopra l'animazione (schema 03.png di Mattia):
      la posizione la calcola lo script qui sotto all'apertura; sul telefono resta centrato come gli altri riquadri */
@@ -93,7 +95,7 @@
     </section>
   </div>
 </main>
-<footer><button type="button" data-dichiarazione>Realizzato con l'aiuto di Claude (Anthropic).</button></footer>
+<footer><div class="dentro"><span>Project Compass · Liceo delle Arti Trento e Rovereto</span><button type="button" data-dichiarazione>Realizzato con l'aiuto di Claude (Anthropic).</button></div></footer>
 
 <dialog class="sovra" id="cosa-compass" style="--sovra-fondo: #3dffb0" aria-labelledby="cosa-compass-titolo">
   <button class="sovra-chiudi" type="button">Chiudi ×</button>
