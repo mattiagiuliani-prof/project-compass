@@ -57,10 +57,8 @@
   .info strong { color: var(--ink); font-weight: 500; }
 
   /* il footer: la riga di Claude apre la dichiarazione (riquadro lime condiviso con l'app, _script/dichiarazione.html) */
-  /* uguale al footer dell'app (.piede in _script/template_v4.html), senza la versione: richiesta di Mattia, 7 dic 2026 */
-  footer { border-top: 2px solid var(--ink); }
-  footer .dentro { max-width: 74rem; margin-inline: auto; padding: 1rem max(16px, env(safe-area-inset-right, 0px)) 2rem max(16px, env(safe-area-inset-left, 0px));
-    display: grid; justify-items: start; gap: .35rem; font: 400 .72rem var(--mono); color: var(--tenue); text-transform: uppercase; letter-spacing: .05em; }
+  /* centrata, senza filo: solo il carattere è quello del footer dell'app (.piede in _script/template_v4.html; Mattia, 7 dic 2026) */
+  footer { padding: 1rem 1rem 1.6rem; text-align: center; font: 400 .72rem var(--mono); color: var(--tenue); text-transform: uppercase; letter-spacing: .05em; }
 
   /* "Cosa è Project Compass?" sul computer esce da COMPASS verso sinistra, sopra l'animazione (schema 03.png di Mattia):
      la posizione la calcola lo script qui sotto all'apertura; sul telefono resta centrato come gli altri riquadri */
@@ -95,7 +93,7 @@
     </section>
   </div>
 </main>
-<footer><div class="dentro"><span>Project Compass · Liceo delle Arti Trento e Rovereto</span><button type="button" data-dichiarazione>Realizzato con l'aiuto di Claude (Anthropic).</button></div></footer>
+<footer><button type="button" data-dichiarazione>Realizzato con l'aiuto di Claude (Anthropic).</button></footer>
 
 <dialog class="sovra" id="cosa-compass" style="--sovra-fondo: #3dffb0" aria-labelledby="cosa-compass-titolo">
   <button class="sovra-chiudi" type="button">Chiudi ×</button>
